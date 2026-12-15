@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#18263a">
+<title>嘉義三人冒險日記</title>
+<style>
+:root{--night:#18263a;--panel:#243750;--panel2:#314963;--cream:#fff4dc;--gold:#ffd36a;--mint:#9ce0c2;--pink:#ffb8c9;--ink:#18263a}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(180deg,#18263a,#243c55 55%,#18263a);color:var(--cream);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}.app{width:min(100%,760px);margin:auto;padding:14px 14px 28px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0 12px}.logo{font-weight:900;letter-spacing:.04em;font-size:1.1rem}.tag{font-size:.72rem;border:1px solid #52708e;border-radius:999px;padding:5px 9px;color:#cfe4f2}
+.scene{position:relative;overflow:hidden;border:3px solid #66809a;border-radius:15px;background:#8dbbd0;min-height:235px;box-shadow:0 8px 0 #101c2c}
+.sky{position:absolute;inset:0;background:linear-gradient(#8bc7e5 0 56%,#e9c98d 56% 62%,#789b77 62%)}.sun{position:absolute;right:11%;top:12%;width:44px;height:44px;border-radius:50%;background:#ffe7a0;box-shadow:0 0 0 9px #ffe7a044}
+.cloud{position:absolute;top:22%;left:13%;font-size:2.4rem;opacity:.8}.cloud.c2{left:56%;top:9%;font-size:1.8rem}
+.town{position:absolute;bottom:33%;left:0;right:0;height:83px;display:flex;align-items:end;gap:8px;padding:0 7%}.house{flex:1;height:70px;background:#e6a66f;border:3px solid #5a5260;position:relative}.house:nth-child(2){height:92px;background:#d88c78}.house:nth-child(3){height:62px;background:#e7c17c}.roof{position:absolute;left:-7px;right:-7px;top:-18px;height:20px;background:#9d5960;clip-path:polygon(50% 0,100% 100%,0 100%)}.window{position:absolute;bottom:13px;left:15%;width:18px;height:20px;background:#8bc5d6;border:2px solid #5a5260}.sign{position:absolute;top:8px;left:20%;right:20%;font-size:9px;color:#5a3540;text-align:center;font-weight:900}
+.road{position:absolute;bottom:0;height:33%;left:0;right:0;background:#596a72;border-top:4px solid #e8d4a3}.road:after{content:"";position:absolute;top:50%;left:0;right:0;border-top:3px dashed #f5e6bd}
+.party{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);display:flex;gap:22px;align-items:end}
+.person{width:48px;height:77px;position:relative;filter:drop-shadow(2px 3px 0 #243448)}.head{position:absolute;top:0;left:7px;width:34px;height:34px;border:3px solid #372e38;border-radius:9px;background:#f4c7a3}.hair{position:absolute;top:-4px;left:4px;width:39px;height:17px;border-radius:12px 12px 4px 4px;background:#171b28;border:2px solid #372e38}.long:after{content:"";position:absolute;left:-3px;top:10px;width:9px;height:38px;background:#171b28;border:2px solid #372e38;border-top:0;border-radius:0 0 5px 5px}.blonde{background:#f2cf63}.brown{background:#865332}.red{position:absolute;right:3px;top:-3px;width:8px;height:13px;background:#d9534f;border-radius:5px}.body{position:absolute;top:34px;left:4px;width:40px;height:31px;border:3px solid #372e38;border-radius:7px;background:#e9e7df}.shirtgreen{background:#6eaa83}.legs{position:absolute;bottom:0;left:9px;width:30px;height:15px;border-left:7px solid #38445b;border-right:7px solid #38445b}
+.caption{margin-top:10px;color:#d7e8f4;font-size:.83rem;display:flex;justify-content:space-between;gap:8px}
+.card{background:var(--panel);border:2px solid #58728d;border-radius:14px;padding:14px;margin-top:13px;box-shadow:0 5px 0 #101c2c}.chapter{color:var(--gold);font-size:.78rem;font-weight:800;letter-spacing:.08em}.title{font-size:1.25rem;font-weight:900;margin:4px 0 9px}.story{line-height:1.7;color:#f5eddf}.dialogue{border-left:4px solid var(--gold);padding:8px 10px;background:#192a40;border-radius:0 9px 9px 0;margin:8px 0;font-size:.94rem}
+.choices{display:grid;gap:9px;margin-top:12px}.choice{border:2px solid #6686a3;background:var(--panel2);color:var(--cream);padding:12px;border-radius:11px;text-align:left;line-height:1.45}.choice:active{transform:translateY(2px)}.choice strong{display:block}.choice small{display:block;color:#c9d8e5;margin-top:3px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.pill{background:#192a40;border:1px solid #526d89;border-radius:999px;padding:6px 9px;font-size:.75rem;color:#dce9f2}
+select{width:100%;background:#192a40;color:var(--cream);border:1px solid #6a87a2;border-radius:9px;padding:11px;margin:5px 0 10px}
+.primary,.secondary{border:0;border-radius:10px;padding:12px 15px;font-weight:800}.primary{background:var(--gold);color:#263247}.secondary{background:#425c76;color:#fff}
+.log{font-size:.87rem;line-height:1.7;color:#d8e5ef}.log b{color:#ffe0a0}.footer{text-align:center;color:#9eb4c8;font-size:.72rem;margin:16px 0}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="top"><div class="logo">🧭 嘉義三人冒險日記</div><span class="tag">私人離線版・試玩</span></header>
+ <section class="scene" aria-label="嘉義早晨像素風場景">
+  <div class="sky"></div><div class="sun"></div><div class="cloud">☁️</div><div class="cloud c2">☁️</div>
+  <div class="town"><div class="house"><i class="roof"></i><i class="window"></i></div><div class="house"><i class="roof"></i><div class="sign">早餐店</div><i class="window"></i></div><div class="house"><i class="roof"></i><i class="window"></i></div></div>
+  <div class="road"></div>
+  <div class="party">
+   <div class="person"><i class="head"></i><i class="hair long"></i><i class="body"></i><i class="legs"></i></div>
+   <div class="person"><i class="head"></i><i class="hair blonde"></i><i class="body"></i><i class="legs"></i></div>
+   <div class="person"><i class="head"></i><i class="hair brown"></i><i class="red"></i><i class="body shirtgreen"></i><i class="legs"></i></div>
+  </div>
+ </section>
+ <div class="caption"><span>📍 泰山托嬰中心 → 嘉義早餐店</span><span id="clock">12/29・08:55</span></div>
+ <main id="game"></main>
+ <section class="card"><div class="chapter">📖 冒險日誌</div><div class="log" id="journal"></div></section>
+ <div class="footer">遊戲進度只儲存在此瀏覽器（若瀏覽器支援本機儲存）。不會自動上傳或公開。</div>
+</div>
+<script>
+const initial={scene:"breakfast",orders:{歪追:"鮪魚蛋餅＋豆漿",小晃:"薯餅蛋餅＋奶茶",里長:"火腿蛋吐司＋紅茶"},log:["12/28 抵達嘉義高鐵站","打貓冰果室：完成","文化路夜市美食尋寶：完成","三人全員未飲酒，里長確認適合駕駛並安全返住宿","夜聊到比較晚，發現神祕小熊圖案","12/29 08:55 出發尋找早餐"],breakfastDone:false,clue:"待調查"};
+let state={...initial};
+try{const saved=localStorage.getItem("chiayiRpgSave");if(saved)state={...initial,...JSON.parse(saved)}}catch(e){}
+function save(){try{localStorage.setItem("chiayiRpgSave",JSON.stringify(state))}catch(e){}}
+function journal(){document.getElementById("journal").innerHTML=state.log.map(x=>"• "+esc(x)).join("<br>")+"<br>• <b>神祕小熊線索：</b>"+esc(state.clue)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){
+ const root=document.getElementById("game");journal();
+ if(state.scene==="breakfast"){
+ root.innerHTML=`<section class="card"><div class="chapter">第二章・主線任務 04</div><div class="title">🍳 嘉義早餐點餐時間</div>
+ <p class="story">三個人找到一間早餐店，煎台傳來滋滋作響的聲音。大家坐下來研究菜單。</p>
+ <div class="dialogue"><b>歪追：</b>「我想吃蛋餅，再配一杯豆漿！」</div><div class="dialogue"><b>小晃：</b>「我要吃點酥酥脆脆的！」</div><div class="dialogue"><b>里長：</b>「我今天想吃點有飽足感的。」</div>
+ <label>歪追的早餐<select id="a"><option>鮪魚蛋餅＋豆漿</option><option>玉米蛋餅＋紅茶</option><option>蘿蔔糕＋蛋＋豆漿</option></select></label>
+ <label>小晃的早餐<select id="b"><option>薯餅蛋餅＋奶茶</option><option>雞塊＋起司吐司</option><option>鐵板麵＋蛋</option></select></label>
+ <label>里長的早餐<select id="c"><option>火腿蛋吐司＋紅茶</option><option>豬排蛋堡＋豆漿</option><option>蘑菇鐵板麵＋蛋</option></select></label>
+ <button class="primary" onclick="order()">確認早餐！</button></section>`;
+ }else if(state.scene==="afterBreakfast"){
+ root.innerHTML=`<section class="card"><div class="chapter">第二章・早餐完成</div><div class="title">🥢 早餐補給成功！</div>
+ <p class="story">早餐很快送上桌，三個人一邊吃，一邊翻看昨晚的照片。</p>
+ ${Object.entries(state.orders).map(([n,o])=>`<div class="dialogue"><b>${n}：</b>${esc(o)}</div>`).join("")}
+ <div class="dialogue"><b>小晃：</b>「等等！這張照片的背景，好像有一個小熊圖案！」</div>
+ <p class="story">那個神祕圖案似乎不是偶然出現的。吃飽後，三人決定開始調查。</p>
+ <div class="choices"><button class="choice" onclick="go('clue')"><strong>🔍 前往照片線索地點</strong><small>沿著昨晚拍照的路線尋找小熊圖案。</small></button><button class="choice" onclick="go('free')"><strong>🗺️ 先自由探索嘉義</strong><small>先逛逛附近，再決定下一站。</small></button></div></section>`;
+ }else if(state.scene==="clue"){
+ root.innerHTML=`<section class="card"><div class="chapter">第二章・支線任務 01</div><div class="title">🔍 神祕小熊的線索</div><p class="story">三個人回想起昨晚拍照的位置，沿著街道慢慢尋找。轉過一個街角，歪追注意到牆邊有一張小小的貼紙：正是照片裡的小熊！</p>
+ <div class="dialogue"><b>歪追：</b>「找到了！它旁邊還有一個箭頭耶。」</div><div class="dialogue"><b>里長：</b>「箭頭指向下一條巷子，要不要過去看看？」</div>
+ <div class="choices"><button class="choice" onclick="go('mystery')"><strong>➡️ 跟著箭頭走</strong><small>繼續追查神祕圖案。</small></button><button class="choice" onclick="go('free')"><strong>📍 暫時收下線索</strong><small>先把線索記錄下來，去其他地方玩。</small></button></div></section>`;
+ }else if(state.scene==="mystery"){
+ root.innerHTML=`<section class="card"><div class="chapter">第二章・新線索</div><div class="title">🐻 小熊留下的訊息</div><p class="story">巷子盡頭有一個小木牌，上面寫著：「真正的寶物，是和朋友一起走過的路。」三個人忍不住笑了。</p><div class="dialogue"><b>小晃：</b>「所以這是旅行限定的尋寶遊戲嗎？」</div><div class="dialogue"><b>里長：</b>「不管是不是，今天的冒險還沒結束！」</div><div class="choices"><button class="choice" onclick="go('free')"><strong>🎒 收下紀念徽章，繼續旅程</strong></button></div></section>`;
+ }else{
+ root.innerHTML=`<section class="card"><div class="chapter">第二章・自由探索</div><div class="title">🗺️ 嘉義探索時間</div><p class="story">早餐後，三個人精神滿滿，準備安排今天的下一站。</p><div class="choices"><button class="choice" onclick="go('clue')"><strong>🐻 回頭調查神祕小熊</strong></button><button class="choice" onclick="go('mystery')"><strong>✨ 直接解開小熊的謎題</strong></button></div></section>`;
+ }
+}
+function order(){
+ state.orders={歪追:document.getElementById("a").value,小晃:document.getElementById("b").value,里長:document.getElementById("c").value};
+ state.breakfastDone=true;state.log.push("早餐完成：歪追 "+state.orders.歪追+"；小晃 "+state.orders.小晃+"；里長 "+state.orders.里長);
+ state.scene="afterBreakfast";save();render();
+}
+function go(scene){
+ state.scene=scene;
+ if(scene==="clue"&&!state.log.includes("找到小熊貼紙，發現箭頭指向巷子")){state.log.push("找到小熊貼紙，發現箭頭指向巷子");state.clue="已找到貼紙與箭頭"}
+ if(scene==="mystery"){state.clue="已解開";if(!state.log.includes("解開小熊謎題，獲得「同行冒險家」徽章"))state.log.push("解開小熊謎題，獲得「同行冒險家」徽章")}
+ if(scene==="free"&&!state.log.includes("開始自由探索嘉義"))state.log.push("開始自由探索嘉義");
+ save();render();
+}
+render();
+</script>
+</body>
+</html>
