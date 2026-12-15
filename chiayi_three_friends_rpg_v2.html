@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#34483c">
+<title>嘉義三人冒險日記｜咖啡慢遊版</title>
+<style>
+:root{--ink:#344239;--muted:#718078;--paper:#fffaf0;--cream:#f5ecd9;--green:#6d9278;--green2:#e6f0e4;--peach:#f6dfd1;--gold:#e5bd70;--line:#e7decc;--shadow:0 8px 24px #394a3d14}
+*{box-sizing:border-box}body{margin:0;background:#e9e5d9;color:var(--ink);font-family:ui-rounded,"Noto Sans TC",system-ui,sans-serif}
+button{font:inherit;cursor:pointer;border:0}.shell{max-width:1120px;margin:auto;padding:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#fdf5df;background:#34483c;border-radius:20px;padding:16px 18px;box-shadow:var(--shadow)}
+.brand{font-weight:900;letter-spacing:.08em}.sub{font-size:12px;opacity:.8;margin-top:4px}.pill{font-size:11px;border:1px solid #ffffff55;padding:6px 10px;border-radius:99px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,.8fr);gap:14px;margin-top:14px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.hero{padding:18px;background:linear-gradient(135deg,#dce9d9,#f6e8d2);position:relative;min-height:145px}.hero h1{font-size:clamp(25px,4vw,36px);margin:5px 0}.hero p{margin:0;color:#53685b}.hero .scene{font-size:42px;position:absolute;right:20px;bottom:12px}
+.content{padding:18px}.tag{font-size:11px;letter-spacing:.06em;color:#55745e;font-weight:800}.progress{height:7px;background:#eee7d9;border-radius:9px;overflow:hidden;margin:8px 0 18px}.progress i{display:block;height:100%;background:var(--green);transition:width .2s}
+h2{font-size:21px;margin:6px 0 12px}h3{font-size:16px;margin:4px 0}.dialogue{display:flex;gap:10px;align-items:flex-start;margin:12px 0}.avatar{width:68px;min-width:68px;height:82px;border-radius:15px;background:#f4ead8;display:grid;place-items:center;border:1px solid #e5dac5;overflow:hidden}.avatar svg{width:64px;height:78px}.speech{background:#f0eee5;border-radius:4px 16px 16px 16px;padding:12px 14px;flex:1;line-height:1.65;font-size:14px}.speech b{display:block;margin-bottom:3px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.choice{padding:13px;border:1px solid var(--line);border-radius:14px;background:white;text-align:left;color:var(--ink);min-height:66px}.choice strong{display:block}.choice small{display:block;color:var(--muted);margin-top:4px;line-height:1.45}.choice.selected{background:var(--green2);border:2px solid var(--green);padding:12px}
+.primary,.secondary{padding:11px 15px;border-radius:12px;font-weight:800}.primary{background:var(--green);color:white}.secondary{background:#eee9dc;color:var(--ink)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.card{border:1px solid var(--line);border-radius:15px;background:white;padding:13px;margin:10px 0}.card p{font-size:13px;line-height:1.6;margin:6px 0;color:#56655c}.muted{color:var(--muted);font-size:12px}.badge{display:inline-block;background:#f7edd5;color:#80642e;border-radius:99px;padding:4px 8px;font-size:11px;margin:3px 3px 3px 0}
+.side{padding:16px}.party{display:flex;gap:7px;margin:10px 0 15px}.member{flex:1;text-align:center;background:#f5f0e5;border-radius:12px;padding:8px 3px;font-size:12px}.mini{width:43px;height:51px;margin:auto auto 4px;display:block}.member b{display:block}.note{background:#f5f0e5;border-radius:13px;padding:11px;margin:9px 0;font-size:13px;line-height:1.7}.note strong{display:block;color:#526c59}.reset{background:transparent;color:#68756b;text-decoration:underline;font-size:12px;padding:6px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.filter{background:#eee9dc;color:var(--ink);border-radius:99px;padding:7px 11px;font-size:12px}.filter.active{background:#34483c;color:white}
+.place{border:1px solid var(--line);border-radius:14px;padding:11px;margin:8px 0;background:white}.placehead{display:flex;gap:8px;align-items:flex-start}.placehead label{display:flex;gap:8px;align-items:flex-start;flex:1;font-weight:800}.place small{display:block;color:var(--muted);font-weight:400;line-height:1.5;margin-top:3px}.place a{font-size:12px;color:#477355}.place input{accent-color:#6d9278;width:18px;height:18px;margin-top:2px}
+.sectionlabel{font-weight:900;color:#526c59;margin:16px 0 5px}.hint{background:#f6f0e4;border-radius:12px;padding:10px;font-size:12px;line-height:1.6;color:#56655c;margin:10px 0}
+.footer{text-align:center;color:#7a8278;font-size:11px;padding:14px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{order:2}.shell{padding:9px}.content{padding:14px}.top{padding:14px}.avatar{width:60px;min-width:60px;height:76px}.avatar svg{width:56px}.choices{grid-template-columns:1fr 1fr}}
+@media(max-width:390px){.choices{grid-template-columns:1fr}.hero .scene{opacity:.5}}
+</style></head>
+<body><div class="shell">
+<header class="top"><div><div class="brand">✦ CHIAYI ADVENTURE ✦</div><div class="sub">嘉義三人冒險日記｜兩天一夜・自由選點版</div></div><div class="pill">12.28 — 12.29 · PARTY 03</div></header>
+<div class="layout"><main class="panel">
+<section class="hero"><div class="tag">MAIN QUEST · 2026 WINTER TRIP</div><h1>嘉義！我們來了！</h1><p>三位旅伴的兩天一夜冒險，這次慢慢玩、自由選。</p><div class="scene">☕ 🚉 ✨</div></section>
+<section class="content"><div class="tag" id="chapter">PROLOGUE · 冒險準備</div><div class="progress"><i id="bar" style="width:8%"></i></div><div id="game"></div></section>
+</main><aside class="panel side">
+<div class="tag">YOUR PARTY</div><h3>冒險小隊</h3><div class="party">
+<div class="member"><div id="mini-w"></div><b>歪追</b><span class="muted">提議擔當</span></div>
+<div class="member"><div id="mini-x"></div><b>小晃</b><span class="muted">美食擔當</span></div>
+<div class="member"><div id="mini-l"></div><b>里長</b><span class="muted">路線擔當</span></div></div>
+<div class="note"><strong>📅 出遊日期</strong>2026/12/28（一）— 12/29（二）<br><strong>👥 人數</strong>3 人</div>
+<div class="note"><strong>🚉 起點與終點</strong>12/28 晚間：高鐵嘉義站<br>12/29：返回高鐵嘉義站</div>
+<div class="note"><strong>🏡 住宿</strong>泰山托嬰中心（朋友間代稱）</div>
+<div class="note" id="live-note"><strong>🧭 行程筆記</strong><span class="muted">尚未開始</span></div>
+<div class="note" id="badge-note"><strong>🏅 地點徽章</strong><span class="muted">完成造訪才會收集</span></div>
+<button class="reset" onclick="resetGame()">↻ 重新開始冒險</button>
+</aside></div><div class="footer">進度儲存在這台裝置的瀏覽器，不同裝置不會自動同步。店家營業資訊請於出發前再次確認；飲酒後絕不駕駛。</div></div>
+<script>
+const people={
+w:{name:"歪追",desc:"長黑髮・日常 T 恤",hair:"#17191b",shirt:"#e8e4dc",skin:"#f1c9a9"},
+x:{name:"小晃",desc:"金色頭髮・彎刀褲",hair:"#d9a33e",shirt:"#e8a9a0",skin:"#f2c9a9"},
+l:{name:"里長",desc:"棕髮紅挑染・綠色網狀針織上衣",hair:"#65412e",shirt:"#71947d",skin:"#e9bd9e"}};
+function avatar(k){let p=people[k];return `<svg viewBox="0 0 80 96" aria-label="${p.name}角色圖"><ellipse cx="40" cy="90" rx="24" ry="4" fill="#d7cbb7"/><path d="M18 88Q17 63 27 58L53 58Q64 67 62 88Z" fill="${p.shirt}" stroke="#4b5149" stroke-width="1.5"/>${k==="l"?'<path d="M25 65l30 17M54 65L26 83M31 62l20 25M49 62L30 87" stroke="#d9e4d5" stroke-width="1" opacity=".8"/>':''}<path d="M31 55h18v10H31z" fill="${p.skin}"/><ellipse cx="40" cy="37" rx="20" ry="24" fill="${p.skin}" stroke="#514b43" stroke-width="1.2"/><path d="M20 39Q14 7 41 9Q68 9 60 43L57 28Q43 17 25 30Z" fill="${p.hair}" stroke="#514b43" stroke-width="1.2"/>${k==="w"?'<path d="M22 29Q10 56 20 83L29 82L27 38M57 28Q72 55 61 83L52 82L54 37" fill="#17191b"/>':''}${k==="l"?'<path d="M51 15l7 8-6 3-7-8" fill="#b64c43"/>':''}<circle cx="33" cy="39" r="2" fill="#3c3835"/><circle cx="47" cy="39" r="2" fill="#3c3835"/><path d="M36 49q4 3 8 0" fill="none" stroke="#a65f59" stroke-width="1.5" stroke-linecap="round"/>${k==="x"?'<path d="M22 29Q17 7 39 8Q64 7 60 31L55 23Q38 15 25 25Z" fill="#d9a33e"/>':''}<path d="M29 88l-2 5h12l1-5M43 88l1 5h12l-2-5" fill="#555b61"/></svg>`}
+["w","x","l"].forEach(k=>document.getElementById("mini-"+k).innerHTML=avatar(k));
+const places=[
+["珈頌川棠 Bloomup coffee bar","咖啡","西區／中興路一帶","嘉義市西區中興路318號1樓","https://www.google.com/maps/search/?api=1&query=珈頌川棠+嘉義"],
+["三宅一室","選物／生活風格","市中心周邊","地址待確認","https://www.google.com/maps/search/?api=1&query=三宅一室+嘉義"],
+["卡古早餐","早餐／早午餐","市區","地址待確認","https://www.google.com/maps/search/?api=1&query=卡古早餐+嘉義"],
+["KAKALOVE Cafe","咖啡","西區／博愛路","嘉義市西區博愛路二段421號","https://www.google.com/maps/search/?api=1&query=KAKALOVE+Cafe+嘉義"],
+["YEH COFFEE","咖啡／甜點","西區／建成街","嘉義市西區建成街22巷1號","https://www.google.com/maps/search/?api=1&query=YEH+COFFEE+嘉義"],
+["咖啡製作所","咖啡","待確認","地址待確認（店名需再核對）","https://www.google.com/maps/search/?api=1&query=咖啡製作所+嘉義"],
+["台灣花磚博物館","文化景點","西區／林森西路","嘉義市西區林森西路282號","https://www.google.com/maps/search/?api=1&query=台灣花磚博物館"],
+["北門車站（北門驛）","文化景點","北門／檜意森活村","嘉義市東區共和路一帶","https://www.google.com/maps/search/?api=1&query=北門驛+嘉義"],
+["光華愛玉","甜品／冰品","市中心／光華路","嘉義市東區光華路47號","https://www.google.com/maps/search/?api=1&query=光華愛玉+嘉義"],
+["榮興茶坊（榮興茶行）","茶飲","市中心／民族路","嘉義市西區民族路601號","https://www.google.com/maps/search/?api=1&query=榮興茶行+嘉義"],
+["吳記排骨酥","小吃","市中心／國華街","嘉義市西區國華街129號","https://www.google.com/maps/search/?api=1&query=吳記排骨酥+嘉義"],
+["公園老店涼麵香菇肉羹","小吃","嘉義公園周邊","嘉義市東區維新路36號","https://www.google.com/maps/search/?api=1&query=公園老店涼麵香菇肉羹+嘉義"],
+["鴨肉羹","小吃","市中心候選","可能為合平鴨肉羹；店名待確認","https://www.google.com/maps/search/?api=1&query=嘉義鴨肉羹"],
+["一日盛器","選物／生活風格","市中心候選","地址待確認","https://www.google.com/maps/search/?api=1&query=一日盛器+嘉義"],
+["拾筆","選物／文具","市中心候選","地址待確認","https://www.google.com/maps/search/?api=1&query=拾筆+嘉義"],
+["枝椏 zhī yā","選物／生活風格","市中心候選","地址待確認","https://www.google.com/maps/search/?api=1&query=枝椏+嘉義"],
+["JxAcces 日系雜貨","選物／雜貨","市中心候選","地址待確認","https://www.google.com/maps/search/?api=1&query=JxAcces+嘉義"],
+["安可綿綿冰","甜品／冰品","嘉義市區","地址待確認","https://www.google.com/maps/search/?api=1&query=安可綿綿冰+嘉義"],
+["柏風冰城豐棉冰","甜品／冰品","嘉義市區","店名與地址待確認","https://www.google.com/maps/search/?api=1&query=柏風冰城豐棉冰+嘉義"],
+["樹夏刨冰","甜品／冰品","市中心／光華路","嘉義市東區光華路159號","https://www.google.com/maps/search/?api=1&query=樹夏刨冰+嘉義"],
+["檜意森活村","文化景點","北門／檜意森活村","嘉義市東區林森東路一帶","https://www.google.com/maps/search/?api=1&query=檜意森活村"],
+["森林之歌","戶外景點","北門周邊","嘉義市東區文化路一帶","https://www.google.com/maps/search/?api=1&query=森林之歌+嘉義"],
+["嘉義市立美術館","文化景點","火車站周邊","嘉義市西區廣寧街101號","https://www.google.com/maps/search/?api=1&query=嘉義市立美術館"],
+["嘉義文化創意產業園區","文化景點","火車站周邊","嘉義市西區中山路616號","https://www.google.com/maps/search/?api=1&query=嘉義文化創意產業園區"],
+["嘉義公園／射日塔","戶外景點","嘉義公園周邊","嘉義市東區啟明路264號","https://www.google.com/maps/search/?api=1&query=嘉義公園+射日塔"],
+["文化路夜市","夜間美食","市中心","嘉義市西區文化路","https://www.google.com/maps/search/?api=1&query=文化路夜市+嘉義"],
+["N97 House","夜間活動／酒吧","嘉義市區","地址與營業資訊出發前確認","https://www.google.com/maps/search/?api=1&query=N97+House+嘉義"],
+["雞肉飯／火雞肉飯","晚餐／小吃","嘉義市區","可依當晚營業狀況選店","https://www.google.com/maps/search/?api=1&query=嘉義火雞肉飯"]
+].map((p,i)=>({id:i,name:p[0],cat:p[1],area:p[2],addr:p[3],map:p[4]}));
+const groups={
+"北門／檜意森活村":["北門車站（北門驛）","檜意森活村","森林之歌"],
+"市中心／文化路":["光華愛玉","樹夏刨冰","吳記排骨酥","榮興茶坊（榮興茶行）","文化路夜市","鴨肉羹"],
+"嘉義公園周邊":["公園老店涼麵香菇肉羹","嘉義公園／射日塔"],
+"火車站周邊":["嘉義市立美術館","嘉義文化創意產業園區","台灣花磚博物館"],
+"西區咖啡散策":["珈頌川棠 Bloomup coffee bar","KAKALOVE Cafe","YEH COFFEE"],
+"市中心咖啡與選物":["三宅一室","一日盛器","拾筆","枝椏 zhī yā","JxAcces 日系雜貨"]
+};
+let s={step:0,dinner:"",night:"",transport:"",breakfast:"",coffee:"",selectedDay2:[],badges:[],filter:"全部"};
+const saved=localStorage.getItem("chiayiRpgCafe_v1");if(saved){try{let v=JSON.parse(saved);if(v&&v.step>0)s=v}catch(e){}}
+function save(){localStorage.setItem("chiayiRpgCafe_v1",JSON.stringify(s))}
+function dialogue(k,msg){return `<div class="dialogue"><div class="avatar">${avatar(k)}</div><div class="speech"><b>${people[k].name}｜${people[k].desc}</b>${msg}</div></div>`}
+function choice(label,desc,fn,sel=false){return `<button class="choice ${sel?"selected":""}" onclick="${fn}"><strong>${label}</strong><small>${desc||""}</small></button>`}
+function setStep(n){s.step=n;save();render()}
+function render(){
+const g=document.getElementById("game");let title="",html="";
+document.getElementById("bar").style.width=({0:5,1:18,2:34,3:49,4:66,5:83,6:100}[s.step])+"%";
+if(s.step===0){title="PROLOGUE · 冒險準備";html=`<div class="tag">NEW GAME</div><h2>三人小隊，準備出發！</h2>${dialogue("w","這次不要趕行程！我們想吃什麼、逛什麼，就慢慢選。")}${dialogue("x","第一天晚上先吃晚餐，第二天再來咖啡廳巡禮！")}${dialogue("l","我負責確認交通。只要有人喝酒，就全程搭計程車，不會酒後開車。")}<div class="hint">本次版本：第一天晚餐優先、安排 N97 House 選項；第二天以早午餐、咖啡廳、選物店和附近景點為主。不是每個地點都要去。</div><div class="actions"><button class="primary" onclick="setStep(1)">開始冒險 →</button><button class="secondary" onclick="resetGame()">清除舊進度</button></div>`}
+if(s.step===1){title="DAY 1 · 晚餐時間";html=`<div class="tag">12/28（一）・抵達嘉義高鐵站後</div><h2>🍚 第一站：先吃晚餐！</h2>${dialogue("x","一下車先填飽肚子！嘉義雞肉飯一定要列入選項吧。")}<div class="choices">${choice("🍚 火雞肉飯","嘉義代表美食，找當晚營業的店家。","pickDinner('火雞肉飯')",s.dinner==="火雞肉飯")}${choice("🍢 文化路夜市小吃","想吃什麼就沿路挑，適合多人分食。","pickDinner('文化路夜市小吃')",s.dinner==="文化路夜市小吃")}${choice("🍜 其他在地小吃","排骨酥、涼麵、肉羹或鴨肉羹。","pickDinner('其他在地小吃')",s.dinner==="其他在地小吃")}${choice("🍽️ 餐廳／聚餐","想坐下來慢慢吃。","pickDinner('餐廳／聚餐')",s.dinner==="餐廳／聚餐")}</div>${s.dinner?`<div class="hint">已選擇：${s.dinner}。實際店家可在出發前依營業時間再決定。</div><button class="primary" onclick="setStep(2)">晚餐後的行程 →</button>`:""}`}
+if(s.step===2){title="DAY 1 · 夜晚活動";html=`<div class="tag">12/28（一）・晚餐後</div><h2>🌙 晚上想去哪裡？</h2>${dialogue("w","我想安排一個晚上的活動，不一定要玩到很晚！") }<div class="choices">${choice("🍸 N97 House","想去酒吧／夜間空間坐坐。","pickNight('N97 House')",s.night==="N97 House")}${choice("🏮 文化路夜市散步","吃點心、買飲料、逛街。","pickNight('文化路夜市散步')",s.night==="文化路夜市散步")}${choice("🏡 回住宿聊天休息","不再跑景點，回泰山托嬰中心。","pickNight('回住宿休息')",s.night==="回住宿休息")}</div>${s.night?`<div class="hint">交通安全確認：${s.night==="N97 House"?"前往及離開 N97 House 都安排計程車，不安排任何人開車。":"若有飲酒一律搭計程車；無人飲酒也必須確認駕駛完全未飲酒且精神狀態適合，否則搭車。"}</div><button class="primary" onclick="setStep(3)">確認交通方式 →</button>`:""}`}
+if(s.step===3){title="DAY 1 · 安全移動";html=`<div class="tag">SAFETY FIRST</div><h2>🚕 交通安排</h2>${dialogue("l","安全第一！如果去 N97 House，這段行程就直接叫計程車，不需要考慮自駕。")}<div class="choices">${choice("🚕 全程計程車","最輕鬆；若有飲酒或去 N97，選這個。","pickTransport('計程車')",s.transport==="計程車")}${choice("🚗 里長開車","僅限完全沒喝酒、也沒有疲勞且適合駕駛；不適用於 N97 飲酒行程。","pickTransport('里長開車（完全未飲酒且適合駕駛）')",s.transport.startsWith("里長"))}</div><div class="hint">如果選擇 N97 House，系統會自動將交通設定為計程車。飲酒後絕不駕駛。</div>${s.transport?`<button class="primary" onclick="setStep(4)">前往第二天 →</button>`:""}`}
+if(s.step===4){title="DAY 2 · 早午餐與咖啡";html=`<div class="tag">12/29（二）・慢慢醒來</div><h2>☀️ 第二天：咖啡慢遊日</h2>${dialogue("x","我想吃早午餐，再找一間喜歡的咖啡廳坐下來！嘉義咖啡廳這麼多，今天不要趕。")}<div class="sectionlabel">① 早餐／早午餐</div><div class="choices">${choice("🥪 卡古早餐","先列為候選，出發前確認店址與營業時間。","pickBreakfast('卡古早餐')",s.breakfast==="卡古早餐")}${choice("🥐 找附近早午餐","依當天起床時間與所在區域挑選。","pickBreakfast('附近早午餐')",s.breakfast==="附近早午餐")}${choice("☕ 直接咖啡廳 brunch","想把早午餐和咖啡安排在同一家。","pickBreakfast('咖啡廳早午餐')",s.breakfast==="咖啡廳早午餐")}</div><div class="sectionlabel">② 咖啡廳想走哪種路線？</div><div class="choices">${choice("☕ 精品咖啡／手沖","YEH COFFEE、珈頌川棠等候選。","pickCoffee('精品咖啡')",s.coffee==="精品咖啡")}${choice("🍰 甜點與特色咖啡","KAKALOVE Cafe 或其他甜點咖啡館。","pickCoffee('甜點咖啡')",s.coffee==="甜點咖啡")}${choice("🏡 老宅／特色空間","想找有氣氛、適合聊天拍照的店。","pickCoffee('特色空間')",s.coffee==="特色空間")}</div>${s.breakfast&&s.coffee?`<div class="hint">目前方向：${s.breakfast} → ${s.coffee}。接著從候選清單挑選實際想去的店。</div><button class="primary" onclick="setStep(5)">挑選景點與順遊地點 →</button>`:""}`}
+if(s.step===5){title="DAY 2 · 自由探索";html=`<div class="tag">PICK YOUR OWN ROUTE</div><h2>🧭 選幾個想去的地方就好</h2>${dialogue("w","我們不用全部打卡！先選最想去的，再看看附近有沒有順路的地方。")}<div class="hint">推薦以區域整理，地址尚待確認的店家會標示出來，不會假裝已經算好精確步行距離。勾選想去的地點即可加入草稿。</div><div class="filters">${["全部","咖啡","早餐／早午餐","選物／生活風格","甜品／冰品","小吃","文化景點","戶外景點","夜間美食","夜間活動／酒吧"].map(f=>`<button class="filter ${s.filter===f?"active":""}" onclick="setFilter('${f}')">${f}</button>`).join("")}</div><div id="place-list">${renderPlaces()}</div><div class="actions"><button class="primary" onclick="setStep(6)">完成行程草稿 →</button><button class="secondary" onclick="setStep(4)">返回早餐與咖啡</button></div>`}
+if(s.step===6){title="ENDING · 行程草稿完成";html=`<div class="tag">QUEST DRAFT COMPLETE</div><h2>🎉 三人冒險行程草稿完成！</h2>${dialogue("l","我把你們選的地方整理好了。出發前再確認營業時間和交通，就可以出發！")}<div class="card"><h3>📅 12/28（一）第一天</h3><p>高鐵嘉義站 → 晚餐：${s.dinner||"待選"} → 夜間活動：${s.night||"待選"} → 交通：${s.transport||"待確認"} → 泰山托嬰中心（住宿代稱）</p></div><div class="card"><h3>☕ 12/29（二）第二天</h3><p>早餐：${s.breakfast||"待選"} → 咖啡路線：${s.coffee||"待選"}</p><p>${s.selectedDay2.length?s.selectedDay2.map(id=>places.find(p=>p.id===id)?.name).join(" → "):"尚未加入其他景點"}</p><p>→ 返回高鐵嘉義站</p></div><div class="card"><h3>🏅 已收集地點徽章</h3><p>目前為行程規劃草稿，實際造訪後可在下方地點清單按「完成造訪」收集徽章。</p>${s.badges.length?s.badges.map(id=>`<span class="badge">🏅 ${places.find(p=>p.id===id)?.name}</span>`).join(""):"尚未收集"}</div><div class="actions"><button class="primary" onclick="setStep(5)">回去調整景點</button><button class="secondary" onclick="resetGame()">重新開始</button></div>`}
+g.innerHTML=html;document.getElementById("chapter").textContent=title;updateSide();save();
+}
+function renderPlaces(){let list=places.filter(p=>s.filter==="全部"||p.cat===s.filter);let out="";for(const [area,names] of Object.entries(groups)){let matches=list.filter(p=>names.includes(p.name));if(matches.length)out+=`<div class="sectionlabel">${area}</div>`+matches.map(placeCard).join("")}let used=new Set(Object.values(groups).flat());let others=list.filter(p=>!used.has(p.name));if(others.length)out+=`<div class="sectionlabel">其他候選地點</div>`+others.map(placeCard).join("");return out||'<div class="hint">這個分類目前沒有候選店家。</div>'}
+function placeCard(p){let checked=s.selectedDay2.includes(p.id),done=s.badges.includes(p.id);return `<div class="place"><div class="placehead"><label><input type="checkbox" ${checked?"checked":""} onchange="togglePlace(${p.id})"><span>${p.name}<small>${p.cat}｜${p.area}<br>${p.addr}</small></span></label></div><div style="margin:7px 0 0 26px"><a href="${p.map}" target="_blank" rel="noopener">在地圖查看位置 ↗</a>　<button class="secondary" style="padding:5px 8px;font-size:11px" onclick="earnBadge(${p.id})">${done?"已取得徽章":"完成造訪・收集徽章"}</button></div></div>`}
+function pickDinner(v){s.dinner=v;render()}function pickNight(v){s.night=v;if(v==="N97 House")s.transport="計程車";render()}function pickTransport(v){if(s.night==="N97 House"&&v.startsWith("里長")){alert("前往 N97 House 的行程一律安排計程車，飲酒後不能駕駛喔！");s.transport="計程車"}else{s.transport=v}render()}function pickBreakfast(v){s.breakfast=v;render()}function pickCoffee(v){s.coffee=v;render()}function setFilter(v){s.filter=v;render()}function togglePlace(id){s.selectedDay2.includes(id)?s.selectedDay2=s.selectedDay2.filter(x=>x!==id):s.selectedDay2.push(id);render()}function earnBadge(id){if(!s.badges.includes(id))s.badges.push(id);render()}function updateSide(){let lines=[];if(s.dinner)lines.push("第一天晚餐："+s.dinner);if(s.night)lines.push("夜間活動："+s.night);if(s.transport)lines.push("交通："+s.transport);if(s.breakfast)lines.push("第二天早餐："+s.breakfast);if(s.coffee)lines.push("咖啡路線："+s.coffee);if(s.selectedDay2.length)lines.push("第二天景點："+s.selectedDay2.length+" 個");document.getElementById("live-note").innerHTML="<strong>🧭 行程筆記</strong>"+(lines.length?lines.join("<br>"):'<span class="muted">尚未開始選擇</span>');document.getElementById("badge-note").innerHTML="<strong>🏅 地點徽章</strong>"+(s.badges.length?s.badges.map(id=>`<span class="badge">${places.find(p=>p.id===id)?.name}</span>`).join(""):'<span class="muted">完成造訪才會收集</span>')}
+function resetGame(){if(!confirm("確定要重新開始？目前選擇的行程和徽章會清除。"))return;s={step:0,dinner:"",night:"",transport:"",breakfast:"",coffee:"",selectedDay2:[],badges:[],filter:"全部"};save();render()}
+render();
+</script></body></html>
